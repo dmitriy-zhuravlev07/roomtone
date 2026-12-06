@@ -1,6 +1,6 @@
 # Cameo by Roomtone
 
-An interactive, responsive product landing page for a fictional pocket projector, built as a front-end portfolio project.
+An interactive, responsive landing page for a fictional pocket projector, built with **HTML**, **CSS**, and **vanilla JavaScript** as a front-end portfolio project.
 
 ![A person holds the Cameo projector against a blue sky and clouds, with interactive product cards on either side.](assets/img/og-cover.jpg)
 
