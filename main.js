@@ -112,9 +112,9 @@
     });
     split(scrub);
     scrub.classList.add('is-scrub');
-    const box = $('[data-manifesto]'), pics = $$('.manifesto__pics img', box);
+    const box = $('[data-manifesto]'), pics = $$('.manifesto__pics img:not(:first-child)', box);
     const words = units.map(u => u.textContent);
-    const cue = ['shelf,', 'bag', 'wall'].map(w => words.indexOf(w)); // each photo arrives with its word
+    const cue = ['bag', 'wall'].map(w => words.indexOf(w));
     let near = true, pinned = false, shownAt = -1;
     const mode = () => { pinned = getComputedStyle($('.manifesto__pin', box)).position === 'sticky'; };
     mode(); addEventListener('resize', mode);
@@ -129,7 +129,7 @@
       if (step === shownAt) return;
       shownAt = step;
       units.forEach((u, i) => u.classList.toggle('is-on', step >= i));
-      pics.forEach((p, i) => p.classList.toggle('is-on', step >= (i ? cue[i] - 3 : 1)));
+      pics.forEach((p, i) => p.classList.toggle('is-on', step >= cue[i] - 3));
     };
     addEventListener('scroll', () => { if (near && !due) { due = true; requestAnimationFrame(paint); } }, { passive: true });
     addEventListener('resize', () => { shownAt = -1; paint(); });
