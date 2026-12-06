@@ -1,0 +1,29 @@
+# Local environment and credentials
+.env
+.env.*
+.envrc
+*.env
+.netrc
+.npmrc
+.pypirc
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Local dependencies and tools
+node_modules/
+.venv/
+__pycache__/
+/.agents/
+/.aws/
+/.claude/
+/.codex/
+.idea/
+.vscode/
+
+# Working images and system files
+/_source/
+.DS_Store
+Thumbs.db
+Desktop.ini
