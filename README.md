@@ -2,6 +2,8 @@
 
 An interactive, responsive landing page for a fictional pocket projector, built with **HTML**, **CSS**, and **vanilla JavaScript** as a front-end portfolio project.
 
+[Open the live demo](https://roomtone-cameo.vercel.app/)
+
 ![A person holds the Cameo projector against a blue sky and clouds, with interactive product cards on either side.](assets/img/og-cover.jpg)
 
 ## Overview
