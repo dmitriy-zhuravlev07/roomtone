@@ -369,25 +369,32 @@
   const fit = () => {
     planes.forEach(pl => {
       const w = pl.parentElement.clientWidth, h = pl.parentElement.clientHeight;
-      pl.style.transform = pin(1600, 900, SCENES[pl.parentElement.dataset.roomId].quad.map(([x, y]) => [x * w, y * h])); });
+      pl.style.transform = pin(640, 360, SCENES[pl.parentElement.dataset.roomId].quad.map(([x, y]) => [x * w, y * h])); });
   };
   new ResizeObserver(fit).observe(sceneEl); fit();
 
+  const gaugeBox = $('.gauge', remote);
+  let shownIn = -1;
   const updateSize = () => {
     const d = +dist.value;
     const width = d / 1.2; // throw ratio 1.2 : 1
     const inches = clamp(Math.round(width * Math.hypot(16, 9) / 16 / 0.0254), 40, 120);
     const active = Math.max(1, Math.round(((inches - 30) / 90) * BARS));
-    bars.forEach((b2, i) => b2.setAttribute('stroke', i < active ? mix('#FFD7BD', '#FF6A1A', i / (BARS - 1)) : '#ECEEF2'));
+    if (inches !== shownIn && gaugeBox.offsetParent) bars.forEach((b2, i) => b2.setAttribute('stroke', i < active ? mix('#FFD7BD', '#FF6A1A', i / (BARS - 1)) : '#ECEEF2'));
     outD.forEach(o => (o.textContent = `${d.toFixed(2)} m`));
-    outDiag.forEach(o => (o.textContent = `${inches}″`));
-    note.textContent = inches < 55 ? 'smaller than a 55″ TV' : `${(inches / 55).toFixed(1)}× a 55″ TV`;
+    if (inches !== shownIn) {
+      shownIn = inches;
+      outDiag.forEach(o => (o.textContent = `${inches}″`));
+      note.textContent = inches < 55 ? 'smaller than a 55″ TV' : `${(inches / 55).toFixed(1)}× a 55″ TV`;
+    }
     sceneEl.style.setProperty('--z', (inches / 120).toFixed(4));
     dist.style.setProperty('--fill', `${((d - dist.min) / (dist.max - dist.min)) * 100}%`);
     dist.setAttribute('aria-valuetext', `${d.toFixed(2)} metres, ${inches} inch picture`);
   };
   let touched = false;
-  dist.addEventListener('input', () => { touched = true; updateSize(); });
+  let sizeDue = false;
+  const sizeSoon = () => { if (!sizeDue) { sizeDue = true; requestAnimationFrame(() => { sizeDue = false; updateSize(); }); } };
+  dist.addEventListener('input', () => { touched = true; sizeSoon(); });
   updateSize();
   let pull = null;
   sceneEl.addEventListener('pointerdown', e => { if (!e.button) pull = { x: e.clientX, v: +dist.value, on: false }; });
@@ -396,7 +403,7 @@
     const dx = e.clientX - pull.x;
     if (!pull.on && Math.abs(dx) < 5) return;
     pull.on = touched = true; sceneEl.classList.add('is-touched');
-    dist.value = clamp(pull.v + dx / sceneEl.clientWidth * 2.6, +dist.min, +dist.max); updateSize();
+    dist.value = clamp(pull.v + dx / sceneEl.clientWidth * 2.6, +dist.min, +dist.max); sizeSoon();
   });
   ['pointerup', 'pointercancel'].forEach(t => addEventListener(t, () => (pull = null)));
 
