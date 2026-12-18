@@ -70,3 +70,7 @@ For a browser smoke test, open the site at desktop and phone widths. Try the roo
 ## Deployment
 
 Publish the committed files to a static host with `index.html` as the entry point. Relative page and asset URLs support hosting under a repository subpath. After the public URL is available, set the `og:image` metadata in `index.html` to the absolute URL of `assets/img/og-cover.jpg` for social previews.
+
+## Copyright
+
+© 2026 Dmytro Zhuravlov. All rights reserved. See [LICENSE](LICENSE).
