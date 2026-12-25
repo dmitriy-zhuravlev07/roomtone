@@ -1,4 +1,7 @@
 /* Cameo by Roomtone — shared mobile navigation */
+// iOS Safari only applies :active once the page listens for touches
+document.addEventListener('touchstart', () => {}, { passive: true });
+
 (() => {
   const burger = document.querySelector('[data-burger]');
   const menu = document.querySelector('[data-menu]');
